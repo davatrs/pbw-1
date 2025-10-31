@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_drop_down,arrow_drop_up,assignment,book5,close,history,localshipping,search,settings,visibility,visibility_off&display=block"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=InterTight" />
+    <title>Informasi Bahan Ajar</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="dashboard.html">
+          <div class="home-logo"><img src="assets/Logo_Universitas_Terbuka.svg.png" alt=""/></div>
+        </a>
+      <ul class="menu">
+        <li class="menuInfo">
+          <a href="stock.html" class="infoLink">Informasi Bahan Ajar</a>
+        </li>
+        <li class="menuTrack">
+          <a href="tracking.html" class="trackLink">Tracking Pengiriman</a>
+        </li>
+        <li class="menuLaporan">
+          <a href="#" class="laporanLink">Laporan</a>
+          <span class="material-symbols-outlined" id="arrow-down">arrow_drop_down</span>
+          <div class="laporanDropdown">
+            <a href="#" class="submenu-monitor">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" class="submenu-rekap">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li class="menuHistori">
+          <a href="#" class="historiLink">Histori Transaksi Bahan Ajar</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="stock-container">
+      <h1>Informasi Bahan Ajar</h1>
+      <div id="bahanAjarContainer" class="grid-bahan-ajar"></div>
+
+      <hr>
+
+      <h2>Tambah Bahan Ajar Baru</h2>
+      <form id="formTambah">
+    <div class="form-row">
+      <label>Kode Lokasi</label>
+      <input type="text" id="kodeLokasi" required>
+    </div>
+
+    <div class="form-row">
+      <label>Kode Barang</label>
+      <input type="text" id="kodeBarang" required>
+    </div>
+
+    <div class="form-row">
+      <label>Nama Barang</label>
+      <input type="text" id="namaBarang" required>
+    </div>
+
+    <div class="form-row">
+      <label>Jenis Barang</label>
+      <input type="text" id="jenisBarang" required>
+    </div>
+
+    <div class="form-row">
+      <label>Edisi</label>
+      <input type="number" id="edisi" required>
+    </div>
+
+    <div class="form-row">
+      <label>Stok</label>
+      <input type="number" id="stok" required>
+    </div>
+
+    <div class="form-row">
+      <label>URL Cover (Gambar)</label>
+      <input type="text" id="cover" placeholder="img/nama_file.jpg" required>
+    </div>
+
+    <button type="submit" id="btnTambah">Tambah</button>
+  </form>
+    <script src="js/script.js" defer></script>
+    <script src="js/data.js" defer></script>
+  </body>
+</html>

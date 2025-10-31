@@ -1,0 +1,383 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "InterTight", sans-serif;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+}
+
+.navbar-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 70px;
+  border-bottom: 1px solid #ededed;
+}
+
+.menu {
+  margin-left: 40px;
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  align-items: center;
+}
+
+.menuInfo,
+.menuTrack,
+.menuLaporan,
+.menuHistori {
+  position: relative;
+}
+
+.infoLink,
+.trackLink,
+.laporanLink,
+.historiLink {
+  text-decoration: none;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  white-space: nowrap;
+  color: #333;
+}
+
+.infoLink:hover,
+.trackLink:hover,
+.laporanLink:hover,
+.historiLink:hover {
+  background: #f5f7fa;
+  color: #4a7bd1;
+}
+
+/* Laporan menu with dropdown */
+.menuLaporan {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 12px 20px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.menuLaporan:hover {
+  background: #f5f7fa;
+}
+
+.menuLaporan:hover .laporanLink {
+  color: #4a7bd1;
+}
+
+.menuLaporan .laporanLink {
+  padding: 0;
+}
+
+.menuLaporan #arrow-down {
+  font-size: 24px;
+  color: #333;
+  transition: transform 0.3s ease;
+  margin-left: -5px;
+}
+
+.menuLaporan:hover #arrow-down {
+  transform: rotate(180deg);
+  color: #667eea;
+}
+
+.laporanDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  padding: 5px 0;
+}
+
+.menuLaporan:hover .laporanDropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.submenu-monitor,
+.submenu-rekap {
+  padding: 14px 20px;
+  color: #333;
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 5px;
+}
+
+.submenu-monitor:hover,
+.submenu-rekap:hover {
+  background: #f5f7fa;
+  color: #4a7bd1;
+  padding-left: 25px;
+}
+
+.home-logo img {
+  max-width: 48px;
+  max-height: 48px;
+  cursor: pointer;
+}
+
+.content-page {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 40px 30px;
+}
+
+.content-header {
+  margin-bottom: 40px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-title {
+  font-size: 32px;
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.greetings {
+  font-size: 18px;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tracking Page */
+.tracking-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 10px;
+  border: 0.75px solid #e3e3e3;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(232, 232, 232, 0.3);
+}
+
+.tracking-container h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.tracking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tracking-form input {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.tracking-form input:focus {
+  outline: none;
+  border: 1px solid #4070f4;
+}
+
+.tracking-form button {
+  padding: 10px;
+  background: #4a7bd1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tracking-result h3,
+.tracking-result h4 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.tracking-history {
+  list-style: none;
+  padding: 0;
+}
+
+.tracking-history li {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: #f6f6f6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Stock Bahan Ajar */
+.table-bahan {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table-bahan th,
+.table-bahan td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.table-bahan th {
+  background-color: #f8fafc;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.table-bahan tr:hover {
+  background-color: #f8fafc;
+}
+
+.table-bahan td {
+  color: #4a5568;
+}
+
+/* Form Tambah Bahan Ajar */
+#formTambah {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  border: 0.75px solid #e3e3e3;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(232, 232, 232, 0.3);
+}
+
+.form-row {
+  margin-bottom: 15px;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.form-row input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #4a7bd1;
+}
+
+#btnTambah {
+  width: 100%;
+  padding: 12px;
+  background: #4a7bd1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+#btnTambah:hover {
+  background: #3d69b9;
+}
+
+.stock-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.stock-container h1 {
+  font-size: 32px;
+  color: #2d3748;
+  margin: 40px 0 20px;
+  font-weight: 700;
+}
+
+.stock-container h2 {
+  font-size: 24px;
+  color: #2d3748;
+  margin: 30px 0 20px;
+  font-weight: 600;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e3e3e3;
+  margin: 40px 0;
+}

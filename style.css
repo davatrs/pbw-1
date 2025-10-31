@@ -1,0 +1,337 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter Tight;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* LOGIN PAGE */
+
+.login-card {
+  padding: 32px;
+  width: 100%;
+  max-width: 500px;
+  border: 0.75px solid #e3e3e3;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(232, 232, 232, 0.3);
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  max-width: 128px;
+  max-height: 128px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.login-header h1 {
+  font-size: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0.75px solid #e3e3e3;
+  border-radius: 5px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border: 1px solid #4070f4;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forgot-pass {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.forgot-pass a {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4583ff;
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  background-color: #f2df2c;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  font-size: larger;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(205, 188, 37, 0.3);
+}
+
+.register-link {
+  font-weight: 500;
+  text-align: center;
+  font-size: 16px;
+  margin-top: 56px;
+}
+
+.register-link a {
+  font-weight: 600;
+  color: #4583ff;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 5px;
+  width: 320px;
+  text-align: center;
+  position: absolute;
+  /* transform: translate(-50%, -50%); */
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+#register-modal,
+.modal-content,
+.form-group label {
+  text-align: start;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+#close,
+#close-register {
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+#close-modal {
+  width: 100%;
+  background: #4a7bd1;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+#forgotSubmit {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px;
+  background: #2b67f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal-message {
+  margin-top: 10px;
+  font-size: 14px;
+  display: none;
+}
+
+.modal-message.success {
+  color: green;
+}
+.modal-message.error {
+  color: red;
+}
+
+.reg-button,
+.close-button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  margin-top: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reg-button {
+  background: #4a7bd1;
+  color: white;
+}
+
+.close-button {
+  background: #d9534f;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DASHBOARD PAGE */
+.navbar {
+  /* width: 100%;
+  height: 10%; */
+  border: 0 0 1px 0 solid #ededed;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 5px;
+  align-items: center;
+}
+
+.menuInfo,
+.menuTrack,
+.menuLaporan,
+.menuHistori {
+  position: relative;
+}
+
+.infoLink,
+.trackLink,
+.laporanLink,
+.historiLink {
+  text-decoration: none;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.laporanDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submenu-monitor,
+.submenu-rekap {
+  padding: 14px 20px;
+  color: #333;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 5px;
+}
+
+.home-logo img {
+  max-width: 48px;
+  max-height: 48px;
+}

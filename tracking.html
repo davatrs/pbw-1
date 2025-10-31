@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_drop_down,arrow_drop_up,assignment,book5,close,history,localshipping,search,settings,visibility,visibility_off&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=InterTight" />
+
+    <title>Tracking Bahan Ajar</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="dashboard.html">
+          <div class="home-logo"><img src="assets/Logo_Universitas_Terbuka.svg.png" alt=""/></div>
+        </a>
+      <ul class="menu">
+        <li class="menuInfo">
+          <a href="stock.html" class="infoLink">Informasi Bahan Ajar</a>
+        </li>
+        <li class="menuTrack">
+          <a href="tracking.html" class="trackLink">Tracking Pengiriman</a>
+        </li>
+        <li class="menuLaporan">
+          <a href="#" class="laporanLink">Laporan</a>
+          <span class="material-symbols-outlined" id="arrow-down">arrow_drop_down</span>
+          <div class="laporanDropdown">
+            <a href="#" class="submenu-monitor">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" class="submenu-rekap">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li class="menuHistori">
+          <a href="#" class="historiLink">Histori Transaksi Bahan Ajar</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="content-page">
+      <div class="tracking-container">
+        <h2>Tracking Pengiriman Bahan Ajar</h2>
+
+  <div class="tracking-form">
+    <label for="inputDO">Masukkan Nomor DO</label>
+    <input type="text" id="inputDO" placeholder="Contoh: 2023001234" />
+    <button id="btnCari">Cari</button>
+  </div>
+
+  <!-- Hasil Tracking -->
+  <div class="tracking-result" id="trackingResult" style="display: none;">
+    <h3>Detail Pengiriman</h3>
+    <p><strong>Nama Mahasiswa:</strong> <span id="resNama"></span></p>
+    <p><strong>Status Pengiriman:</strong> <span id="resStatus"></span></p>
+
+    <h4>Detail Ekspedisi</h4>
+    <p><strong>Ekspedisi:</strong> <span id="resEkspedisi"></span></p>
+    <p><strong>Tanggal Kirim:</strong> <span id="resTanggal"></span></p>
+    <p><strong>Jenis Paket:</strong> <span id="resPaket"></span></p>
+    <p><strong>Total Pembayaran:</strong> <span id="resTotal"></span></p>
+
+    <h4>Riwayat Perjalanan</h4>
+    <ul id="resPerjalanan" class="tracking-history"></ul>
+  </div>
+</div>
+    </div>
+    <div id="error-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-modal" class="close">&times;</span>
+        <p id="modal-message"></p>
+      </div>
+    </div>
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

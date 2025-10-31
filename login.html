@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_drop_down,arrow_drop_up,assignment,book5,close,history,localshipping,search,settings,visibility,visibility_off&display=block"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=InterTight" />
+
+    <title>Login Page SITTA UT</title>
+  </head>
+  <!-- Forgot pass modal -->
+  <div id="forgotModal" class="modal">
+    <div class="modal-content">
+      <span class="material-symbols-outlined" id="close">close</span>
+      <h3>Forgot Password</h3>
+      <p>Masukkan email yang terdaftar</p>
+      <input type="email" id="forgotEmail" placeholder="Email" />
+      <button id="forgotSubmit">Konfirmasi</button>
+      <div id="forgotMessage" class="modal-message"></div>
+    </div>
+  </div>
+  <!-- Forgot pass modal -->
+  <body>
+    <div class="login-card">
+      <div class="logo">
+        <img src="assets/Logo_Universitas_Terbuka.svg.png" alt="" />
+      </div>
+      <div class="login-header">
+        <h1>SITTA Login Page</h1>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" name="password" id="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-password" id="showIcon"><span class="material-symbols-outlined">visibility</span></button>
+          </div>
+        </div>
+        <div class="forgot-pass">
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+        <button type="submit" class="login-button">Sign In</button>
+      </form>
+      <span></span>
+      <div class="register-link">Don't have an account? <a href="#" id="open-register">Sign up here</a></div>
+      <!-- Error uname or pass -->
+      <div id="error-modal" class="modal">
+        <div class="modal-content">
+          <p id="modal-message"></p>
+          <button id="close-modal">OK</button>
+        </div>
+      </div>
+      <!-- Error uname or pass -->
+    </div>
+    <!-- Register acc modal -->
+    <div class="modal" id="register-modal">
+      <div class="modal-content">
+        <span class="material-symbols-outlined" id="close-register">close</span>
+        <h2>Register Akun Baru</h2>
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input type="text" placeholder="Masukkan nama lengkap" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" placeholder="Masukkan email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" placeholder="Masukkan password" />
+        </div>
+
+        <button class="reg-button">Daftar</button>
+      </div>
+    </div>
+    <!-- Register acc modal -->
+    <script src="js/script.js" defer></script>
+    <script src="js/data.js" defer></script>
+  </body>
+</html>
